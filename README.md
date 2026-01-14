@@ -120,6 +120,7 @@ print("DB session established")
 conn.close()
 EOF
 ```
+---
 ## 5️⃣ Python Package Initialization
 
 To ensure reliable imports and predictable execution, mark directories as Python packages:
@@ -130,6 +131,7 @@ touch app/db/__init__.py
 touch app/services/__init__.py
 touch app/api/__init__.py
 ```
+---
 ## 6️⃣ Weather Data Ingestion
 Run the ingestion pipeline:
 ```bash
@@ -225,11 +227,17 @@ git commit -m "Add AWS deployment approach documentation"
 ---
 ## Summary
 This project demonstrates a production-oriented data engineering workflow, including:
+
 Robust schema design
+
 Large-scale time-series ingestion
+
 Deterministic batch processing
+
 REST API development
+
 Automated testing
+
 Cloud deployment planning
 
 The architecture cleanly separates batch and real-time workloads while remaining simple, scalable, and reliable.
