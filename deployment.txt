@@ -1,0 +1,26 @@
+AWS DEPLOYMENT APPROACH:
+
+The system can be deployed on AWS by separating the architecture into three main parts: the database, the API service, and the scheduled data ingestion process. The goal is to keep the setup simple, scalable, and easy to operate.
+
+DATABASE
+The database can be hosted using Amazon Aurora PostgreSQL. Aurora is compatible with PostgreSQL and supports automatic backups, replication, and high availability. This allows the existing schema and SQL queries to be reused without changes. Aurora Serverless can be used to automatically adjust capacity based on usage, which helps control cost while maintaining reliability.
+
+API DEPLOYMENT
+- The FastAPI application can be deployed as a containerized service using Amazon ECS with Fargate. The application code is packaged into a container image and stored in Amazon ECR. ECS runs the container without requiring server management.
+- An Application Load Balancer is used to route incoming requests to the running API tasks. If traffic increases, ECS can start additional copies of the API automatically. During updates, new versions of the API can be deployed while old versions are gradually replaced, so users do not experience downtime.
+- Database credentials and configuration values are stored securely using AWS Secrets Manager and injected into the service at runtime.
+
+SCHEDULED DATA INGESTION
+- The data ingestion pipeline can also be run as a container using the same codebase. Instead of running continuously, it is executed on a schedule.
+- Amazon EventBridge can be used to trigger the ingestion job on a fixed schedule (for example, once per day). Each run starts a new ECS task, processes the data, writes results to the database, and then exits. This ensures ingestion runs reliably and does not interfere with the API service.
+
+CI/CD AND UPDATES
+- A simple CI/CD pipeline can be set up using GitHub Actions or AWS CodePipeline. On each code change, the pipeline builds a new container image and pushes it to Amazon ECR. ECS then deploys the updated version of the API automatically.
+- This setup allows multiple API instances to run at the same time, replaces old versions gradually during updates, and keeps the service available while changes are deployed.
+
+MONITORING AND LOGS
+Application logs from both the API and ingestion jobs can be sent to Amazon CloudWatch. Metrics and alerts can be configured to monitor failures, response times, and task health.
+
+SUMMARY
+- This architecture leverages managed AWS services to reduce operational overhead while ensuring scalability, reliability, and predictable execution of data workflows. The API layer is deployed as a stateless service that can scale horizontally to handle increased traffic, while application updates are rolled out incrementally to avoid service interruption.
+- Data ingestion is executed as a scheduled, isolated batch workload with deterministic execution, meaning each run processes data consistently, can be safely re-run without duplicating results, and operates independently of the API service. This separation ensures that batch processing does not impact real-time request handling and supports reliable backfills and retries.
