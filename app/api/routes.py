@@ -8,6 +8,17 @@ from app.api.schemas import (
 )
 
 router = APIRouter()
+@router.get("/")
+def root():
+    return {
+        "project": "Weather Data API",
+        "description": "REST API for accessing daily weather observations and yearly aggregated statistics",
+        "endpoints": {
+            "daily_weather": "/api/weather",
+            "yearly_statistics": "/api/weather/stats",
+            "documentation": "/docs"
+        }
+    }
 
 @router.get(
     "/weather",
