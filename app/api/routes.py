@@ -19,7 +19,7 @@ def root():
             "documentation": "/docs"
         }
     }
-
+    
 @router.get(
     "/weather",
     response_model=List[WeatherObservationResponse],
