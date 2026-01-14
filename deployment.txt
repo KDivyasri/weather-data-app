@@ -16,7 +16,7 @@ SCHEDULED DATA INGESTION
 
 CI/CD AND UPDATES
 - A simple CI/CD pipeline can be set up using GitHub Actions or AWS CodePipeline. On each code change, the pipeline builds a new container image and pushes it to Amazon ECR. ECS then deploys the updated version of the API automatically.
-- This setup allows multiple API instances to run at the same time, replaces old versions gradually during updates, and keeps the service available while changes are deployed.
+- This approach supports running multiple API instances concurrently and rolling out updates gradually to maintain service availability.
 
 MONITORING AND LOGS
 Application logs from both the API and ingestion jobs can be sent to Amazon CloudWatch. Metrics and alerts can be configured to monitor failures, response times, and task health.
