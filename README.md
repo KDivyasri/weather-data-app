@@ -64,6 +64,7 @@ ON weather_yearly_stats (station_id, year);
 
 In **pgAdmin**:
 weather_db → Right Click → Query Tool
+
 Run the following query:
 
 ```
@@ -86,8 +87,11 @@ Verify the PostgreSQL driver:
 python -c "import psycopg2; print('psycopg2 OK')"
 ```
 🧠 VS Code Interpreter Selection
+
 Cmd + Shift + P → Python: Select Interpreter
+
 Select:
+
 Python 3.12.x (venv)
 
 ---
@@ -170,11 +174,17 @@ uvicorn app.main:app --reload
 ```
 🔗 Available Endpoints
 /api/weather
+
 /api/weather?station_id=USC00110072
+
 /api/weather?start_date=1990-01-01&end_date=1990-12-31
+
 /api/weather?limit=10&offset=20
+
 /api/weather/stats
+
 /api/weather/stats?year=1990
+
 /api/weather/stats?station_id=USC00110072
 
 📘 API Docs (Swagger)
@@ -198,9 +208,13 @@ git commit -m "Fix API root test to use router prefix"
 A high-level AWS deployment strategy is documented in deployment.txt, covering:
 
 Aurora PostgreSQL
+
 ECS Fargate + ECR
+
 EventBridge for scheduled ingestion
+
 Application Load Balancer
+
 CloudWatch for logs and metrics
 
 Commit:
